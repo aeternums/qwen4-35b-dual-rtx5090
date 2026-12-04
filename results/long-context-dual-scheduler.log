@@ -1,0 +1,3 @@
+[2026-12-04 10:53:36 TP0 PID201] Decode batch, #running-req: 2, #full token: 2089280, full token usage: 0.91, mamba num: 6, mamba usage: 0.03, accept len: 3.56, accept rate: 0.85, cuda graph: True, gen throughput (token/s): 0.88, #queue-req: 0
+[2026-12-04 10:53:37 TP0 PID201] Decode batch, #running-req: 2, #full token: 2089536, full token usage: 0.91, mamba num: 6, mamba usage: 0.03, accept len: 3.60, accept rate: 0.87, cuda graph: True, gen throughput (token/s): 757.89, #queue-req: 0
+[2026-12-04 10:53:37 TP0 PID201] Decode batch, #running-req: 2, #full token: 2089920, full token usage: 0.91, mamba num: 6, mamba usage: 0.03, accept len: 3.75, accept rate: 0.92, cuda graph: True, gen throughput (token/s): 789.48, #queue-req: 0

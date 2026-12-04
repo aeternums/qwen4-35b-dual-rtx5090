@@ -41,7 +41,7 @@ MTP 平均一轮主模型验证可推进多个 token。三个单流样本的接�
 
 补测从外部客户端计时。代码输出均达到 768 token 限制，速度统计不评价代码正确性。四路数据按整批墙钟时间计算。这两项只有开启 MTP 的结果。 [补测脚本](bench/supplement.py) · [逐次结果](results/mtp-supplement.jsonl)
 
-当前方案适合偏长输出、冷请求较多的负载。经常在同一段长历史上做短追加的负载，要把缓存命中排在解码速度之前。双卡实测只覆盖至约 256K，未测 512K 或 1M。
+当前方案适合偏长输出、冷请求较多的负载。经常在同一段长历史上做短追加的负载，要把缓存命中排在解码速度之前。上述 A/B 的对照实例上限为 256K。下节记录独立的 1M 验收。
 
 复测可从 [A/B 脚本](bench/ab.py) 开始。在同一套硬件和模型上，分别以关闭、开启 `--speculative-algorithm NEXTN --speculative-num-steps 3 --speculative-eagle-topk 1 --speculative-num-draft-tokens 4` 的配置调用 `python3 bench-mtp.py <服务URL>`，对比两次 JSONL。 [SGLang 官方配方](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B)
 

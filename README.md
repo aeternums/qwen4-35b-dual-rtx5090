@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B on dual RTX 5090
 
-双 RTX 5090 的 SGLang NVFP4 配方、原生 MTP A/B 和性能矩阵。单请求实测通过 261,120 token 冷输入加 32 token 输出。
+双 RTX 5090 的 SGLang NVFP4 配方、原生 MTP A/B 和性能矩阵。1M 配方实测通过单条和两条并发提交的 1,044,480 token 冷输入，每条生成 512 token。
 
 ## 模型与部署
 
@@ -13,7 +13,7 @@
 | 实测环境 | Ubuntu 24.04.5 LTS、驱动 620.73.04、2× RTX 5090（每卡 32,607 MiB）、同 NUMA、TP=2、251 GiB 主机 RAM，无 GPU P2P |
 | SGLang | `0.5.24.dev1+gcd1dc28`，官方镜像 `lmsysorg/sglang` linux/amd64 摘要 `sha256:1a2931d9cb1e2815cc08b05b9c92a83a0e319ccf9519514dc31ccb2affc8165f` |
 
-NVFP4 权重和 FP4 KV 是两套独立的量化。上述镜像在 5090 上为 Qwen4 自动选用 `fp4_e4m3_block16` 主 KV。模型发布规格支持原生百万上下文，本配方单请求配置为 262,144，实测仅覆盖该范围。 [SGLang 官方配方](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B)
+NVFP4 权重和 FP4 KV 是两套独立的量化。上述镜像在 5090 上为 Qwen4 自动选用 `fp4_e4m3_block16` 主 KV。模型发布规格支持原生百万上下文，默认配方单请求上限为 262,144，另有实测的 1M 配方。 [SGLang 官方配方](https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B)
 
 ## 模型为何比普通 35B 权重大
 
@@ -42,6 +42,15 @@ curl -fsS http://127.0.0.1:8010/v1/chat/completions \
   -H 'Content-Type: application/json' \
   -d '{"model":"Qwen4-35B","messages":[{"role":"user","content":"用两句话解释推测解码。"}],"reasoning_effort":"none","max_tokens":128}'
 ```
+
+### 1M 配方
+
+```sh
+MODEL_DIR=./weights/radixark-nvfp4 GPU_PAIR=0,1 PROFILE=1m MTP=on bash serve.sh
+python3 bench/long-context.py http://127.0.0.1:8010 > long-context.jsonl
+```
+
+该配方设置 `--context-length 1048576 --max-total-tokens 2293760`，为 QSA 长输入临时工作区留显存。相同设置只提高上下文上限时，启动分配了 2,743,424 token 的池，但预填充近 1M 输入时发生 CUDA OOM。限池后，实际共享 KV 为 **2,293,760 token**。256K 仍是脚本默认配置。 [长上下文测评记录](REPORT.md#百万上下文扩展验收)
 
 ### 性能测试
 
