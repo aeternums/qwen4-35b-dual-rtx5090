@@ -51,6 +51,17 @@ def batch(phase,kind,length,output,c,seed):
     if kind=='随机token': assert all(x['input']==length for x in rows)
     print(json.dumps(dict(phase=phase,kind=kind,length=length,output=output,c=c,seed=seed,seconds=elapsed,
         input_tps=sum(x['input'] for x in rows)/elapsed,output_tps=sum(x['output'] for x in rows)/elapsed,requests=rows),ensure_ascii=False),flush=True)
+def text_prefill():
+    for kind in ('代码','中文复盘'):
+        for n in (8,240):
+            for c in (1,4):
+                for i in range(3):
+                    batch('prefill',kind,n,1,c,51000+(kind=='代码')*10000+n*10+c*10+i)
+
+if '--prefill-text-only' in sys.argv:
+    text_prefill()
+    raise SystemExit
+
 batch('warmup','随机token',1024,32,1,100)
 for n in (1024,8192,65536,261120):
     for c in ((1,4) if n<261120 else (1,)):
@@ -62,3 +73,5 @@ for kind in ('代码','中文复盘'):
     for n,out in ((8,128),(8,768),(240,768)):
         for c in (1,4):
             for i in range(3):batch('decode',kind,n,out,c,3000+(kind=='代码')*10000+n*10+out*10+c*10+i)
+
+text_prefill()
