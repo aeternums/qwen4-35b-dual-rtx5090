@@ -1,0 +1,13 @@
+sglang-qwen4-35b-8010
+sglang-qwen4-35b-mtp-8010
+MODEL {'id': 'Qwen4-35B', 'object': 'model', ''owned_by': 'sglang', 'root': 'Qwen4-35B', 'parent': None, 'max_model_len': 262144}
+CHAT Qwen4-35B => Qwen4-35B 北京
+CHAT Qwen3.8-27B => Qwen4-35B 北京
+CHAT Qwen4-35B-A3B => Qwen4-35B 北京
+CHAT Qwen4 35B => Qwen4-35B 北京
+SSE Qwen3.8-27B => Qwen4-35B 北京
+sglang-qwen4-35b-mtp-8010
+QWEN4_MTP_LIVE
+{"case": "prime", "cached_tokens": 0, "seconds": 3.8413, "spec_accept_length": 3.6923076923076925}
+{"case": "exact", "cached_tokens": 0, "seconds": 3.7379, "spec_accept_length": 3.6923076923076925}
+{"case": "branch", "cached_tokens": 0, "seconds": 3.787, "spec_accept_length": 2.526315789473684}

@@ -1,0 +1,8 @@
+{"case": "warmup", "input": 8192, "output": 128, "ttft": 0.4938, "seconds": 1.1305, "decode_tps": 199.46, "e2e_tps": 113.23, "cached": 0, "spec": {}}
+{"case": "8k-42", "input": 8192, "output": 1024, "ttft": 0.4339, "seconds": 5.581, "decode_tps": 198.75, "e2e_tps": 183.48, "cached": 0, "spec": {}}
+{"case": "8k-43", "input": 8192, "output": 1024, "ttft": 0.4455, "seconds": 5.5938, "decode_tps": 198.71, "e2e_tps": 183.06, "cached": 0, "spec": {}}
+{"case": "8k-44", "input": 8192, "output": 1024, "ttft": 0.4359, "seconds": 5.5844, "decode_tps": 198.7, "e2e_tps": 183.37, "cached": 0, "spec": {}}
+{"median_8k": {"ttft": 0.4359, "seconds": 5.5844, "decode_tps": 198.71, "e2e_tps": 183.37}}
+{"case": "64k-cold", "input": 65536, "output": 256, "ttft": 3.5278, "seconds": 4.8308, "decode_tps": 195.7, "e2e_tps": 52.99, "cached": 0, "spec": {}}
+{"case": "64k-prefix", "input": 66560, "output": 256, "ttft": 0.1379, "seconds": 1.4413, "decode_tps": 195.64, "e2e_tps": 177.61, "cached": 65536, "spec": {}}
+{"case": "256k-cold", "input": 261120, "output": 32, "ttft": 14.9475, "seconds": 15.1162, "decode_tps": 183.8, "e2e_tps": 2.12, "cached": 0, "spec": {}}
