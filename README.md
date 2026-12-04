@@ -59,7 +59,18 @@ MODEL_DIR=./weights/radixark-nvfp4 GPU_PAIR=0,1 PROFILE=decode16 MTP=on bash ser
 python3 bench/decode-ceiling.py http://127.0.0.1:8010 --gpus 0,1 > decode16.jsonl
 ```
 
-此配方活动槽和 decode CUDA Graph 均为 16，单请求上限 256K，KV 池 1,048,576 token。代码共同解码窗口实测 **373 / 1,194 / 1,875 / 2,695 tok/s**，分别对应 1 / 4 / 8 / 16 路。用了 6000D 报告中的代码任务和计时口径。百万上下文容量使用独立 1M 配方。 [对照报告](REPORT.md#n-路共同解码吞吐)
+此配方活动槽和 decode CUDA Graph 均为 16，单请求上限 256K，KV 池 1,048,576 token。代码共同解码窗口实测 **373 / 1,194 / 1,875 / 2,695 tok/s**，分别对应 1 / 4 / 8 / 16 路。各档使用同一代码任务与共同解码窗口口径。百万上下文容量使用独立 1M 配方。 [对照报告](REPORT.md#n-路共同解码吞吐)
+
+### 48 路吞吐配方
+
+```sh
+MODEL_DIR=./weights/radixark-nvfp4 GPU_PAIR=0,1 PROFILE=decode48 MTP=on bash serve.sh
+python3 bench/decode-ceiling.py http://127.0.0.1:8010 --gpus 0,1 --levels 16 24 48 > decode48.jsonl
+```
+
+显式配置 48 个活动请求、48 的 Decode CUDA Graph 上限和 256 个 GDN 状态槽。最后一项决定调度器是否真的允许 48 路。默认 214 个状态槽时，调度器只给了 42 个活动请求。当前配方 KV 池为 1,048,576 token。
+
+同一实例 16 / 24 / 48 路共同解码输出速率，代码为 **2,697 / 3,055 / 3,952 tok/s**，持续文本为 **1,867 / 2,147 / 2,836 tok/s**。 [测评细节](REPORT.md#24-与-48-路扩展)
 
 ### 性能测试
 

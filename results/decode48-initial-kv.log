@@ -1,0 +1,5 @@
+[2026-12-04 11:25:18 TP0 PID201] KV Cache is allocated. dtype: torch.float4_e2m1fn_x2, #tokens: 1048576, K size: 1.41 GB, V size: 1.41 GB
+[2026-12-04 11:25:18 TP1 PID266] KV Cache is allocated. dtype: torch.float4_e2m1fn_x2, #tokens: 1048576, K size: 1.41 GB, V size: 1.41 GB
+[2026-12-04 11:25:18 TP0 PID201] KV Cache is allocated. dtype: torch.float4_e2m1fn_x2, #tokens: 1048576, K size: 0.14 GB, V size: 0.14 GB
+[2026-12-04 11:25:18 TP1 PID266] KV Cache is allocated. dtype: torch.float4_e2m1fn_x2, #tokens: 1048576, K size: 0.14 GB, V size: 0.14 GB
+[2026-12-04 11:26:40 TP0 PID201] max_total_num_tokens=1048576, chunked_prefill_size=2048, max_prefill_tokens=16384, max_running_requests=42, context_len=262144, available_gpu_mem=3.66 GB

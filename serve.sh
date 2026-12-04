@@ -11,7 +11,8 @@ case "${PROFILE:-256k}" in
     256k) ;;
     1m) base_args=(--context-length 1048576 --max-total-tokens 2293760) ;;
     decode16) base_args=(--context-length 262144 --max-total-tokens 1048576); slots=16 ;;
-    *) printf '%s\n' 'PROFILE must be 256k, 1m or decode16' >&2; exit 2 ;;
+    decode48) base_args=(--context-length 262144 --max-total-tokens 1048576 --max-mamba-cache-size 256); slots=48 ;;
+    *) printf '%s\n' 'PROFILE must be 256k, 1m, decode16 or decode48' >&2; exit 2 ;;
 esac
 args=()
 case "${MTP:-on}" in
