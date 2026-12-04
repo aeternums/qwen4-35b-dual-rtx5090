@@ -52,6 +52,15 @@ python3 bench/long-context.py http://127.0.0.1:8010 > long-context.jsonl
 
 该配方设置 `--context-length 1048576 --max-total-tokens 2293760`，为 QSA 长输入临时工作区留显存。相同设置只提高上下文上限时，启动分配了 2,743,424 token 的池，但预填充近 1M 输入时发生 CUDA OOM。限池后，实际共享 KV 为 **2,293,760 token**。256K 仍是脚本默认配置。 [长上下文测评记录](REPORT.md#百万上下文扩展验收)
 
+### 16 路吞吐配方
+
+```sh
+MODEL_DIR=./weights/radixark-nvfp4 GPU_PAIR=0,1 PROFILE=decode16 MTP=on bash serve.sh
+python3 bench/decode-ceiling.py http://127.0.0.1:8010 --gpus 0,1 > decode16.jsonl
+```
+
+此配方活动槽和 decode CUDA Graph 均为 16，单请求上限 256K，KV 池 1,048,576 token。代码共同解码窗口实测 **373 / 1,194 / 1,875 / 2,695 tok/s**，分别对应 1 / 4 / 8 / 16 路。用了 6000D 报告中的代码任务和计时口径。百万上下文容量使用独立 1M 配方。 [对照报告](REPORT.md#n-路共同解码吞吐)
+
 ### 性能测试
 
 用 `MTP=off` 和 `MTP=on` 分别启动同一 GPU 对。在两个稳定进程上依次运行同一轮 A/B，重启服务后再比较另一组。

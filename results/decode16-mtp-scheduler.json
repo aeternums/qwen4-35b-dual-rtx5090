@@ -1,0 +1,22 @@
+{
+  "1": {
+    "samples": 302,
+    "accept_length_median": 2.05,
+    "accept_rate_median": 0.35
+  },
+  "4": {
+    "samples": 228,
+    "accept_length_median": 1.91,
+    "accept_rate_median": 0.3
+  },
+  "8": {
+    "samples": 185,
+    "accept_length_median": 1.91,
+    "accept_rate_median": 0.3
+  },
+  "16": {
+    "samples": 148,
+    "accept_length_median": 1.88,
+    "accept_rate_median": 0.29
+  }
+}
